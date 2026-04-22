@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration | Assirik Tours</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .admin-header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-section {
+            background: var(--white);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        table { border-collapse: collapse; width: 100%; }
+        th { background: var(--gray-light); text-align: left; }
+        th, td { border: 1px solid #ddd; padding: 12px; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray">
+
+    <!-- Section de connexion -->
+    <div id="login-section" class="container" style="display: none; padding-top: 100px; padding-bottom: 100px;">
+        <div style="max-width: 400px; margin: 0 auto; background: var(--white); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow);">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="assets/logo.png" alt="Logo" style="height: 50px; margin-bottom: 15px;">
+                <h2 style="color: var(--navy);">Espace Admin</h2>
+            </div>
+            <form id="login-form">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px;">Email</label>
+                    <input type="email" id="admin-email" class="form-control" required>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px;">Mot de passe</label>
+                    <input type="password" id="admin-password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%; border: none; padding: 12px; border-radius: var(--radius); cursor: pointer; font-weight: bold;">Se connecter</button>
+                <p id="login-error" style="color: red; margin-top: 15px; display: none; text-align: center; font-size: 0.9rem;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interface d'administration (protégée via JS) -->
+    <div id="admin-app" style="display: none;">
+        <header class="admin-header">
+            <h2>Assirik Tours - Dashboard</h2>
+            <div>
+                <span id="admin-user-email" style="margin-right: 15px;"></span>
+                <button id="logout-btn" class="btn btn-gold btn-sm">Déconnexion</button>
+            </div>
+        </header>
+
+        <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
+            <div id="dashboard-content">
+                <!-- Les données seront injectées ici par admin.js -->
+                <p>Chargement des données...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/firebase-config.js?v=2"></script>
+    <script type="module" src="js/auth.js?v=2"></script>
+    <script type="module" src="js/firestore.js?v=2"></script>
+    <script type="module" src="js/admin.js?v=2"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

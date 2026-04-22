@@ -1,0 +1,82 @@
+/* ==============================
+   RESPONSIVE DESIGN (Mobile First / Desktop Adjustments)
+============================== */
+
+@media screen and (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .main-header .container {
+    height: 70px;
+  }
+
+  /* Hamburger Menu Activation */
+  .hamburger {
+    display: flex;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background-color: var(--white);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+    transition: var(--transition);
+    box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+    overflow-y: auto;
+  }
+
+  .main-nav.nav-open {
+    left: 0;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  .header-cta {
+    margin-left: 0;
+    margin-top: 2rem;
+  }
+
+  /* Footer adjustments */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  /* General adjustments */
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-padding {
+    padding: 50px 0;
+  }
+  
+  .styled-form {
+    padding: 25px 15px;
+  }
+  
+  /* Fix forms stacking on mobile */
+  .styled-form div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+}

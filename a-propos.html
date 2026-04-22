@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos | Assirik Tours</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo"></a>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            <nav class="main-nav" id="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="voyages.html">Voyages</a></li>
+                    <li><a href="immobilier.html">Immobilier</a></li>
+                    <li><a href="nettoiement.html">Nettoiement</a></li>
+                    <li><a href="a-propos.html" class="active">À Propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main style="margin-top: 80px;">
+        <section class="section-padding bg-gray text-center fade-in">
+            <div class="container">
+                <h1 class="section-title">Qui Sommes-Nous ?</h1>
+                <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Découvrez l'histoire et les valeurs qui animent Assirik Tours au quotidien.</p>
+            </div>
+        </section>
+
+        <section class="section-padding fade-in">
+            <div class="container">
+                <div style="display: flex; flex-direction: column; gap: 40px;">
+                    <div style="text-align: center;">
+                        <h2 style="color: var(--navy); margin-bottom: 20px;">Notre Histoire</h2>
+                        <p style="max-width: 800px; margin: 0 auto; color: var(--text-gray);">
+                            Fondée avec la volonté de simplifier la vie de nos clients, Assirik Tours est née de la vision d'offrir des services intégrés de haute qualité. Notre slogan "Voyager, Habiter, Nettoyer" résume notre engagement à vous accompagner dans les moments clés de votre vie, qu'il s'agisse de découvrir le monde, de trouver un foyer ou de maintenir un environnement sain.
+                        </p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
+                        <div class="dept-card text-center">
+                            <i class="fas fa-bullseye card-icon" style="color: var(--gold);"></i>
+                            <h3 class="card-title">Notre Mission</h3>
+                            <p class="card-desc">Offrir des solutions sur mesure et un accompagnement personnalisé dans chaque domaine d'expertise, en plaçant toujours la satisfaction client au centre de nos priorités.</p>
+                        </div>
+                        <div class="dept-card text-center">
+                            <i class="fas fa-eye card-icon" style="color: var(--blue);"></i>
+                            <h3 class="card-title">Notre Vision</h3>
+                            <p class="card-desc">Devenir le leader incontournable des services multisectoriels en Afrique et à l'international, reconnu pour son professionnalisme et son innovation.</p>
+                        </div>
+                        <div class="dept-card text-center">
+                            <i class="fas fa-heart card-icon" style="color: var(--navy);"></i>
+                            <h3 class="card-title">Nos Valeurs</h3>
+                            <p class="card-desc">Intégrité, Excellence, Proximité et Responsabilité sont les piliers sur lesquels nous construisons notre relation de confiance avec vous.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p class="text-center">&copy; 2026 Assirik Tours.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

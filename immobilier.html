@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agence Immobilier Dakar | Vente Location | Assirik Tours</title>
+    <meta name="description" content="Découvrez nos services immobiliers à Dakar et au Sénégal : vente, location, gestion locative, promotion immobilière et conseil.">
+    <meta property="og:title" content="Agence Immobilier Dakar | Vente Location | Assirik Tours">
+    <meta property="og:description" content="Découvrez nos services immobiliers à Dakar et au Sénégal : vente, location, gestion locative, promotion immobilière et conseil.">
+    <meta property="og:image" content="https://assirik-tours.web.app/assets/logo.png">
+    <meta property="og:url" content="https://assirik-tours.web.app/immobilier.html">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://assirik-tours.web.app/immobilier.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "Assirik Tours Immobilier",
+      "url": "https://assirik-tours.web.app/immobilier.html",
+      "logo": "https://assirik-tours.web.app/assets/logo.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rue 22 prolongée Fass Delorme",
+        "addressLocality": "Dakar",
+        "addressCountry": "SN"
+      },
+      "telephone": "+221338210181"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://assirik-tours.web.app/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Immobilier",
+          "item": "https://assirik-tours.web.app/immobilier.html"
+        }
+      ]
+    }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+
+    <style>
+        .page-hero {
+            position: relative;
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, rgba(13,43,107,0.85), rgba(13,43,107,0.6)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .breadcrumb {
+            position: absolute;
+            top: 120px;
+            left: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            font-family: var(--font-body);
+        }
+        .breadcrumb a {
+            color: var(--gold);
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(13,43,107,0.15);
+        }
+
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .breadcrumb { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Fixe -->
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Logo Assirik Tours" style="height: 55px; width: auto; filter: brightness(0) invert(1);">
+            </a>
+            
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="main-nav" id="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="voyages.html">Voyages</a></li>
+                    <li><a href="immobilier.html" class="active">Immobilier</a></li>
+                    <li><a href="nettoiement.html">Nettoiement</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="header-cta">
+                    <a href="contact.html" class="btn btn-gold">Demande de devis</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container" style="position: relative;">
+            <div class="breadcrumb" data-aos="fade-in"><a href="index.html">Accueil</a> &gt; Immobilier</div>
+            <h1 style="font-size: 3.5rem; color: var(--white); margin-bottom: 20px;" data-aos="fade-up">Immobilier à Dakar & au Sénégal</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto;" data-aos="fade-up" data-aos-delay="100">Votre partenaire de confiance pour l'habitat et l'investissement</p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="section-padding bg-gray">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nos Services Immobiliers</h2>
+            
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="100" style="border-top: 4px solid #0D2B6B;">
+                    <i class="fas fa-home" style="font-size: 3rem; color: #0D2B6B; margin-bottom: 20px;"></i>
+                    <h3 style="color: #0D2B6B;">Vente terrains & maisons</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8;">Découvrez nos offres exceptionnelles pour acquérir votre bien idéal au Sénégal.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="200" style="border-top: 4px solid #1A75BC;">
+                    <i class="fas fa-key" style="font-size: 3rem; color: #1A75BC; margin-bottom: 20px;"></i>
+                    <h3 style="color: #1A75BC;">Location résidentielle & commerciale</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8;">Large sélection d'appartements, villas et bureaux adaptés à vos besoins.</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="300" style="border-top: 4px solid #F5A623;">
+                    <i class="fas fa-clipboard-list" style="font-size: 3rem; color: #F5A623; margin-bottom: 20px;"></i>
+                    <h3 style="color: #F5A623;">Gestion locative</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8;">Confiez-nous l'administration de vos biens pour une rentabilité sécurisée.</p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="400" style="border-top: 4px solid #0D2B6B;">
+                    <i class="fas fa-city" style="font-size: 3rem; color: #0D2B6B; margin-bottom: 20px;"></i>
+                    <h3 style="color: #0D2B6B;">Promotion immobilière</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8;">Programmes neufs de standing, pensés pour le confort et la durabilité.</p>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="500" style="border-top: 4px solid #1A75BC;">
+                    <i class="fas fa-search-dollar" style="font-size: 3rem; color: #1A75BC; margin-bottom: 20px;"></i>
+                    <h3 style="color: #1A75BC;">Expertise & estimation</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8;">Évaluation rigoureuse et objective de la valeur de votre patrimoine immobilier.</p>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="600" style="border-top: 4px solid #F5A623;">
+                    <i class="fas fa-chart-line" style="font-size: 3rem; color: #F5A623; margin-bottom: 20px;"></i>
+                    <h3 style="color: #F5A623;">Conseil en investissement</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8;">Accompagnement stratégique pour optimiser vos placements immobiliers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="section-padding">
+        <div class="container" style="max-width: 800px;">
+            <div class="styled-form" data-aos="fade-up">
+                <h2 style="color: var(--navy); margin-bottom: 20px; text-align: center;">Nous confier un projet immobilier</h2>
+                <form id="immo-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Nom complet *</label>
+                            <input type="text" name="nom" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Téléphone *</label>
+                            <input type="tel" name="telephone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Type de service *</label>
+                            <select name="typeService" class="form-control" required>
+                                <option value="" disabled selected>Sélectionner...</option>
+                                <option value="vente">Vente</option>
+                                <option value="location">Location</option>
+                                <option value="gestion">Gestion locative</option>
+                                <option value="expertise">Expertise & Estimation</option>
+                                <option value="conseil">Conseil en investissement</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Budget estimé (FCFA)</label>
+                            <select name="budget" class="form-control">
+                                <option value="" disabled selected>Sélectionner...</option>
+                                <option value="< 10M">Moins de 10M</option>
+                                <option value="10M - 50M">10M à 50M</option>
+                                <option value="50M - 200M">50M à 200M</option>
+                                <option value="> 200M">Plus de 200M</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Localisation souhaitée *</label>
+                            <input type="text" name="localisation" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Message / Détails du projet</label>
+                        <textarea name="message" class="form-control" rows="4"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; margin-top: 10px; background-color: var(--navy);">
+                        Envoyer ma demande
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CTA CONTACT -->
+    <section class="cta-section" style="background: linear-gradient(135deg, var(--blue), var(--gold)); padding: 80px 0; text-align: center; color: var(--white);">
+        <div class="container" data-aos="fade-up">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--white);">Une question spécifique ?</h2>
+            <a href="contact.html" class="btn btn-gold" style="font-size: 1.1rem; padding: 15px 35px;">Contactez-nous</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/logo.png" alt="Logo Assirik Tours" style="height: 55px; filter: brightness(0) invert(1);">
+                    </a>
+                    <p class="footer-slogan" style="color: var(--white); opacity: 0.7; font-style: italic; margin-bottom: 20px;">"Voyager, Habiter, Nettoyer"</p>
+                    <div class="social-links" style="display: flex;">
+                        <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: var(--white); margin-right: 10px;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: var(--white); margin-right: 10px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: var(--white);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 style="color: var(--white);">Liens Rapides</h3>
+                    <ul class="footer-links" style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="index.html" style="color: var(--white); opacity: 0.9;">Accueil</a></li>
+                        <li style="margin-bottom: 10px;"><a href="voyages.html" style="color: var(--white); opacity: 0.9;">Voyages</a></li>
+                        <li style="margin-bottom: 10px;"><a href="immobilier.html" style="color: var(--white); opacity: 0.9;">Immobilier</a></li>
+                        <li style="margin-bottom: 10px;"><a href="nettoiement.html" style="color: var(--white); opacity: 0.9;">Nettoiement</a></li>
+                        <li style="margin-bottom: 10px;"><a href="a-propos.html" style="color: var(--white); opacity: 0.9;">À Propos</a></li>
+                        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: var(--white); opacity: 0.9;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 style="color: var(--white);">Contact</h3>
+                    <ul class="footer-contact" style="list-style: none; padding: 0;">
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 15px; color: var(--white); opacity: 0.9;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 15px; margin-top: 5px;"></i>
+                            Rue 22 prolongée Fass Delorme, Dakar
+                        </li>
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 15px; color: var(--white); opacity: 0.9;">
+                            <i class="fas fa-phone" style="color: var(--gold); margin-right: 15px; margin-top: 5px;"></i>
+                            <div>
+                                <a href="tel:+221338210181" style="color: inherit;">00 221 33 821 01 81</a> <br> 
+                                <a href="tel:+221775495314" style="color: inherit;">77 549 53 14</a>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 15px; color: var(--white); opacity: 0.9;">
+                            <i class="fas fa-envelope" style="color: var(--gold); margin-right: 15px; margin-top: 5px;"></i>
+                            <a href="mailto:assiriktours@gmail.com" style="color: inherit;">assiriktours@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom" style="text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); color: var(--white); opacity: 0.6;">
+                <p>&copy; 2024 Assirik Tours. Ninéa 007633250</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/firestore.js"></script>
+    <script type="module" src="js/forms.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
