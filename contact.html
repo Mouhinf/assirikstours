@@ -3,103 +3,405 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | Assirik Tours</title>
+    <title>Contactez Assirik Tours | Dakar Sénégal</title>
+    <meta name="description" content="Contactez Assirik Tours à Dakar. Remplissez notre formulaire pour vos demandes de voyages, immobilier ou nettoiement.">
+    <meta property="og:title" content="Contactez Assirik Tours | Dakar Sénégal">
+    <meta property="og:description" content="Contactez Assirik Tours à Dakar. Remplissez notre formulaire pour vos demandes de voyages, immobilier ou nettoiement.">
+    <meta property="og:url" content="https://assiriktours-e576f.web.app/contact.html">
+    <link rel="canonical" href="https://assiriktours-e576f.web.app/contact.html">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+
+    <style>
+        .page-hero {
+            position: relative;
+            padding: 220px 0 120px;
+            background: url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            background-attachment: fixed;
+            color: var(--white);
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(13,43,107,0.95) 0%, rgba(26,117,188,0.6) 100%);
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .contact-info-card {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            color: var(--navy);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .contact-text p, .contact-text a {
+            color: var(--text-dark);
+            font-size: 1rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-text a:hover {
+            color: var(--blue);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 350px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+            font-weight: 600;
+        }
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+        .toast-notification.error {
+            background: #e74c3c;
+            color: white;
+        }
+    </style>
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Assirik Tours">
+    <meta property="og:image" content="https://assirik-tours.web.app/assets/og-image.jpg">
+    <meta property="og:locale" content="fr_SN">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
 </head>
 <body>
+
     <header class="main-header">
         <div class="container">
-            <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo"></a>
-            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Logo Assirik Tours" style="height: 55px; width: auto; filter: brightness(0) invert(1);">
+            </a>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
             <nav class="main-nav" id="main-nav">
                 <ul class="nav-links">
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="voyages.html">Voyages</a></li>
                     <li><a href="immobilier.html">Immobilier</a></li>
                     <li><a href="nettoiement.html">Nettoiement</a></li>
-                    <li><a href="a-propos.html">À Propos</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
                     <li><a href="contact.html" class="active">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main style="margin-top: 80px;">
-        <section class="section-padding bg-gray text-center fade-in">
-            <div class="container">
-                <h1 class="section-title">Nous Contacter</h1>
-                <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Vous avez une question globale ? N'hésitez pas à nous écrire.</p>
-            </div>
-        </section>
+    <section class="page-hero">
+        <div class="container" style="position: relative; z-index: 2;">
+            <div class="hero-badge" data-aos="fade-down">Assistance & Support</div>
+            <h1 style="font-size: 4rem; font-weight: 700; color: var(--white); margin-bottom: 20px; text-shadow: 0 10px 30px rgba(0,0,0,0.3);" data-aos="fade-up" data-aos-delay="100">Contactez-Nous</h1>
+            <p style="font-size: 1.25rem; opacity: 0.95; max-width: 650px; margin: 0 auto; line-height: 1.6;" data-aos="fade-up" data-aos-delay="200">Nous sommes à votre entière disposition pour répondre à toutes vos demandes.</p>
+        </div>
+    </section>
 
-        <section class="section-padding fade-in">
-            <div class="container">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
-                    <div>
-                        <div class="styled-form">
-                            <h3 style="margin-bottom: 20px;">Envoyer un message</h3>
-                            <form id="contact-form">
-                                <div class="form-group"><label>Nom complet</label><input type="text" name="nom" class="form-control" required></div>
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                                    <div class="form-group"><label>Email</label><input type="email" name="email" class="form-control" required></div>
-                                    <div class="form-group"><label>Téléphone</label><input type="tel" name="telephone" class="form-control" required></div>
-                                </div>
-                                <div class="form-group">
-                                    <label>Sujet</label>
-                                    <input type="text" name="sujet" class="form-control" required>
-                                </div>
-                                <div class="form-group"><label>Message</label><textarea name="message" class="form-control" required></textarea></div>
-                                <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer le message</button>
-                            </form>
+    <section class="section-padding">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <!-- Colonne Gauche : Coordonnées -->
+                <div class="contact-info-card" data-aos="fade-right">
+                    <h2 style="color: var(--navy); margin-bottom: 30px;">Nos Coordonnées</h2>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-text">
+                            <h4>Adresse</h4>
+                            <p>Rue 22 prolongée Fass Delorme<br>Dakar, Sénégal</p>
                         </div>
                     </div>
                     
-                    <div>
-                        <h2 style="color: var(--navy); margin-bottom: 30px;">Nos Coordonnées</h2>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="display:flex; align-items:flex-start; margin-bottom: 20px;">
-                                <i class="fas fa-map-marker-alt" style="color:var(--gold); font-size:1.5rem; margin-right:15px; margin-top:5px;"></i>
-                                <div>
-                                    <h4 style="margin-bottom:5px;">Adresse</h4>
-                                    <p style="color:var(--text-gray);">123 Rue de la République<br>75001 Paris, France</p>
-                                </div>
-                            </li>
-                            <li style="display:flex; align-items:flex-start; margin-bottom: 20px;">
-                                <i class="fas fa-phone" style="color:var(--gold); font-size:1.5rem; margin-right:15px; margin-top:5px;"></i>
-                                <div>
-                                    <h4 style="margin-bottom:5px;">Téléphone</h4>
-                                    <p style="color:var(--text-gray);">+33 1 23 45 67 89</p>
-                                </div>
-                            </li>
-                            <li style="display:flex; align-items:flex-start; margin-bottom: 20px;">
-                                <i class="fas fa-envelope" style="color:var(--gold); font-size:1.5rem; margin-right:15px; margin-top:5px;"></i>
-                                <div>
-                                    <h4 style="margin-bottom:5px;">Email</h4>
-                                    <p style="color:var(--text-gray);">contact@assirik-tours.com</p>
-                                </div>
-                            </li>
-                        </ul>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="contact-text">
+                            <h4>Téléphones</h4>
+                            <p>Fixe : <a href="tel:+221338210181">00 221 33 821 01 81</a><br>
+                               Mobile : <a href="tel:+221775495314">00 221 77 549 53 14</a> (WhatsApp)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:assiriktours@gmail.com">assiriktours@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div class="contact-text">
+                            <h4>Horaires d'ouverture</h4>
+                            <p>Lundi - Samedi : 8h00 - 18h00<br>Dimanche : Fermé</p>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps Iframe -->
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15437.388836582522!2d-17.4646182!3d14.6937171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDQxJzM3LjQiTiAxN8KwMjcnNTIuNiJX!5e0!3m2!1sfr!2ssn!4v1650000000000!5m2!1sfr!2ssn" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                     </div>
                 </div>
-            </div>
-        </section>
-    </main>
 
+                <!-- Colonne Droite : Formulaire -->
+                <div class="styled-form" data-aos="fade-left" style="height: 100%;">
+                    <h2 style="color: var(--navy); margin-bottom: 20px;">Envoyez-nous un message</h2>
+                    <form id="contact-general-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label>Nom complet *</label>
+                                <input type="text" name="nom" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Téléphone *</label>
+                                <input type="tel" name="telephone" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label>Département *</label>
+                                <select name="departement" class="form-control" required>
+                                    <option value="Général">Demande Générale</option>
+                                    <option value="Voyages">Voyages & Tourisme</option>
+                                    <option value="Immobilier">Immobilier</option>
+                                    <option value="Nettoiement">ATN Nettoiement</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Sujet *</label>
+                                <input type="text" name="sujet" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea name="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; margin-top: 10px;">
+                            Envoyer le message <i class="fas fa-paper-plane" style="margin-left: 10px;"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/221775495314" class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification">
+        <i class="fas fa-check-circle" style="margin-right: 10px;"></i> Message envoyé avec succès !
+    </div>
+
+    <!-- Footer -->
     <footer class="main-footer">
         <div class="container">
-            <p class="text-center">&copy; 2026 Assirik Tours.</p>
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/logo.png" alt="Logo Assirik Tours" style="height: 55px; filter: brightness(0) invert(1);">
+                    </a>
+                    <p class="footer-slogan" style="color: var(--white); opacity: 0.7; font-style: italic; margin-bottom: 20px;">"Voyager, Habiter, Nettoyer"</p>
+                </div>
+                <div class="footer-col">
+                    <h3 style="color: var(--white);">Liens Rapides</h3>
+                    <ul class="footer-links" style="list-style: none; padding: 0;">
+                        <li><a href="index.html" style="color: var(--white); opacity: 0.9;">Accueil</a></li>
+                        <li><a href="voyages.html" style="color: var(--white); opacity: 0.9;">Voyages</a></li>
+                        <li><a href="immobilier.html" style="color: var(--white); opacity: 0.9;">Immobilier</a></li>
+                        <li><a href="nettoiement.html" style="color: var(--white); opacity: 0.9;">Nettoiement</a></li>
+                        <li><a href="a-propos.html" style="color: var(--white); opacity: 0.9;">À Propos</a></li>
+                        <li><a href="contact.html" style="color: var(--white); opacity: 0.9;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 style="color: var(--white);">Contact</h3>
+                    <ul class="footer-contact" style="list-style: none; padding: 0;">
+                        <li style="color: var(--white); opacity: 0.9; margin-bottom: 10px;"><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 15px;"></i>Rue 22 prolongée Fass Delorme, Dakar</li>
+                        <li style="color: var(--white); opacity: 0.9; margin-bottom: 10px;"><i class="fas fa-phone" style="color: var(--gold); margin-right: 15px;"></i><a href="tel:+221338210181" style="color: inherit;">00 221 33 821 01 81</a></li>
+                        <li style="color: var(--white); opacity: 0.9; margin-bottom: 10px;"><i class="fas fa-envelope" style="color: var(--gold); margin-right: 15px;"></i><a href="mailto:assiriktours@gmail.com" style="color: inherit;">assiriktours@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom" style="text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); color: var(--white); opacity: 0.6;">
+                <p>&copy; 2024 Assirik Tours. Ninéa 007633250</p>
+            </div>
         </div>
     </footer>
 
-    <script type="module" src="js/firebase-config.js"></script>
-    <script type="module" src="js/firestore.js"></script>
-    <script type="module" src="js/forms.js"></script>
-    <script type="module" src="js/main.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script type="module">
+        import { db } from './js/firebase-config.js';
+        import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+        document.getElementById('contact-general-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi...';
+            btn.disabled = true;
+
+            try {
+                const formData = new FormData(form);
+                const data = {
+                    nom: formData.get('nom'),
+                    telephone: formData.get('telephone'),
+                    email: formData.get('email'),
+                    departement: formData.get('departement'),
+                    sujet: formData.get('sujet'),
+                    message: formData.get('message'),
+                    date: serverTimestamp(),
+                    statut: 'nouveau'
+                };
+
+                await addDoc(collection(db, "contacts"), data);
+
+                const toast = document.getElementById('toast');
+                toast.innerHTML = '<i class="fas fa-check-circle" style="margin-right: 10px;"></i> Message envoyé avec succès !';
+                toast.className = 'toast-notification show';
+                form.reset();
+                setTimeout(() => toast.classList.remove('show'), 3000);
+
+            } catch (error) {
+                console.error("Erreur d'envoi:", error);
+                const toast = document.getElementById('toast');
+                toast.innerHTML = '<i class="fas fa-exclamation-circle" style="margin-right: 10px;"></i> Une erreur est survenue.';
+                toast.className = 'toast-notification error show';
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
 </body>
 </html>

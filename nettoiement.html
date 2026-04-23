@@ -3,105 +3,491 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assirik Nettoiement | Assirik Tours</title>
+    <title>Nettoyage Professionnel Dakar Sénégal | Assirik Tours Nettoiement</title>
+    <meta name="description" content="ATN — Assirik Tours Nettoiement : nettoyage de locaux, hôtels, hôpitaux, restauration, espaces verts à Dakar depuis 2019. Devis gratuit.">
+    <meta property="og:title" content="Nettoyage Professionnel Dakar Sénégal | Assirik Tours Nettoiement">
+    <meta property="og:description" content="ATN — Assirik Tours Nettoiement : nettoyage de locaux, hôtels, hôpitaux, restauration, espaces verts à Dakar depuis 2019. Devis gratuit.">
+    <meta property="og:url" content="https://assirik-tours.web.app/nettoiement.html">
+    <link rel="canonical" href="https://assirik-tours.web.app/nettoiement.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Assirik Tours Nettoiement — ATN",
+      "description": "Nettoyage professionnel Dakar depuis 2019",
+      "foundingDate": "2019",
+      "areaServed": "Dakar, Sénégal",
+      "telephone": "+221775495314",
+      "slogan": "Nettoyer - Assainir - Désinfecter"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://assirik-tours.web.app/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nettoiement — ATN",
+          "item": "https://assirik-tours.web.app/nettoiement.html"
+        }
+      ]
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+
+    <style>
+        .page-hero {
+            position: relative;
+            padding: 220px 0 120px;
+            background: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            background-attachment: fixed;
+            color: var(--white);
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(13,43,107,0.95) 0%, rgba(26,117,188,0.6) 100%);
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .atn-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 1024px) {
+            .atn-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .atn-grid { grid-template-columns: 1fr; }
+            .breadcrumb { display: none; }
+        }
+
+        .atn-card {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--navy);
+            height: 100%;
+        }
+        .atn-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--gold);
+            box-shadow: 0 10px 25px rgba(245, 166, 35, 0.2);
+        }
+        .atn-card i {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+        .atn-card:hover i {
+            color: var(--gold);
+        }
+
+        /* Engagements */
+        .engagements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .engagement-item {
+            text-align: center;
+            padding: 20px;
+        }
+        .engagement-item i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        @media (max-width: 768px) {
+            .engagements-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Assirik Tours">
+    <meta property="og:image" content="https://assirik-tours.web.app/assets/og-image.jpg">
+    <meta property="og:locale" content="fr_SN">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "ATN Assirik Tours Nettoiement",
+      "description": "Agence sénégalaise spécialisée voyages, immobilier et nettoiement",
+      "url": "https://assirik-tours.web.app/nettoiement.html",
+      "telephone": ["+221338210181", "+221775495314"],
+      "email": "assiriktours@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rue 22 prolongée Fass Delorme",
+        "addressLocality": "Dakar",
+        "addressCountry": "SN"
+      },
+      "openingHours": "Mo-Sa 08:00-18:00",
+      "sameAs": []
+    }
+    </script>
 </head>
 <body>
+
+    <!-- Header Fixe -->
     <header class="main-header">
         <div class="container">
-            <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo"></a>
-            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Logo Assirik Tours" style="height: 55px; width: auto; filter: brightness(0) invert(1);">
+            </a>
+            
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+
             <nav class="main-nav" id="main-nav">
                 <ul class="nav-links">
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="voyages.html">Voyages</a></li>
                     <li><a href="immobilier.html">Immobilier</a></li>
                     <li><a href="nettoiement.html" class="active">Nettoiement</a></li>
-                    <li><a href="a-propos.html">À Propos</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
+                <div class="header-cta">
+                    <a href="contact.html" class="btn btn-gold">Demande de devis</a>
+                </div>
             </nav>
         </div>
     </header>
 
-    <main style="margin-top: 80px;">
-        <section class="section-padding bg-gray text-center fade-in">
-            <div class="container">
-                <i class="fas fa-broom card-icon" style="font-size: 4rem; color: var(--gold);"></i>
-                <h1 class="section-title">Département Nettoiement (ATN)</h1>
-                <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Des environnements propres et sains grâce à notre expertise en nettoyage professionnel et industriel.</p>
-            </div>
-        </section>
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container" style="position: relative; z-index: 2;">
+            <div class="hero-badge" data-aos="fade-down">ATN — Assirik Tours Nettoiement</div>
+            
+            <h1 style="font-size: 4rem; font-weight: 700; color: var(--white); margin-bottom: 20px; text-shadow: 0 10px 30px rgba(0,0,0,0.3);" data-aos="fade-up" data-aos-delay="100">Nettoyer, Assainir, Désinfecter</h1>
+            
+            <p style="font-size: 1.25rem; opacity: 0.95; max-width: 700px; margin: 0 auto; line-height: 1.6;" data-aos="fade-up" data-aos-delay="200">
+                L'expertise en assainissement et propreté pour les entreprises, l'industrie et la santé au Sénégal, depuis 2019.
+            </p>
+        </div>
+    </section>
 
-        <section class="section-padding fade-in">
-            <div class="container">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
-                    <div>
-                        <h2 style="color: var(--gold);">Nos Services</h2>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="margin-bottom: 15px;"><i class="fas fa-check" style="color: var(--navy); margin-right: 10px;"></i> Nettoyage de bureaux et locaux commerciaux</li>
-                            <li style="margin-bottom: 15px;"><i class="fas fa-check" style="color: var(--navy); margin-right: 10px;"></i> Entretien d'immeubles et copropriétés</li>
-                            <li style="margin-bottom: 15px;"><i class="fas fa-check" style="color: var(--navy); margin-right: 10px;"></i> Nettoyage industriel et fin de chantier</li>
-                            <li style="margin-bottom: 15px;"><i class="fas fa-check" style="color: var(--navy); margin-right: 10px;"></i> Désinfection et dératisation</li>
-                        </ul>
-                    </div>
-                    
-                    <div>
-                        <div class="styled-form">
-                            <h3 style="margin-bottom: 20px;">Demande d'intervention</h3>
-                            <form id="nettoyage-form">
-                                <div class="form-group"><label>Nom complet / Entreprise</label><input type="text" name="nom" class="form-control" required></div>
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                                    <div class="form-group"><label>Email</label><input type="email" name="email" class="form-control" required></div>
-                                    <div class="form-group"><label>Téléphone</label><input type="tel" name="telephone" class="form-control" required></div>
-                                </div>
-                                <div class="form-group">
-                                    <label>Type de service</label>
-                                    <select name="typeService" class="form-control" required>
-                                        <option value="bureaux">Bureaux / Locaux</option>
-                                        <option value="immeubles">Immeubles</option>
-                                        <option value="industriel">Industriel / Fin de chantier</option>
-                                        <option value="particulier">Particulier</option>
-                                    </select>
-                                </div>
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                                    <div class="form-group"><label>Surface (m²)</label><input type="number" name="surface" class="form-control" required></div>
-                                    <div class="form-group">
-                                        <label>Fréquence</label>
-                                        <select name="frequence" class="form-control">
-                                            <option value="ponctuel">Ponctuel</option>
-                                            <option value="quotidien">Quotidien</option>
-                                            <option value="hebdomadaire">Hebdomadaire</option>
-                                            <option value="mensuel">Mensuel</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="form-group"><label>Adresse</label><input type="text" name="localisation" class="form-control" required></div>
-                                <div class="form-group"><label>Détails</label><textarea name="message" class="form-control"></textarea></div>
-                                <button type="submit" class="btn btn-gold" style="width: 100%;">Demander un devis</button>
-                            </form>
-                        </div>
-                    </div>
+    <!-- Domaines d'activité -->
+    <section class="section-padding bg-gray">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" style="text-align: center;">Nos Domaines d'Activité</h2>
+            
+            <div class="atn-grid">
+                <!-- Card 1 -->
+                <div class="atn-card" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-building" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Nettoyage de locaux</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8; font-size: 0.95rem;">Entretien régulier de vos bureaux. Votre partenaire en nettoyage professionnel Sénégal.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="atn-card" data-aos="zoom-in" data-aos-delay="150">
+                    <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Nettoyage évènementiel</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8; font-size: 0.95rem;">Intervention avant, pendant et après vos salons et réceptions.</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="atn-card" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-concierge-bell" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Nettoyage hôtels</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8; font-size: 0.95rem;">Service de chambre et parties communes. L'excellence du nettoyage hôtel Sénégal.</p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="atn-card" data-aos="zoom-in" data-aos-delay="250">
+                    <i class="fas fa-hospital" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Pôle santé</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8; font-size: 0.95rem;">Bionettoyage strict et désinfection pour votre nettoyage hôpital Dakar.</p>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="atn-card" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fas fa-utensils" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Restauration</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8; font-size: 0.95rem;">Nettoyage profond des cuisines industrielles et respect des normes d'hygiène.</p>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="atn-card" data-aos="zoom-in" data-aos-delay="350">
+                    <i class="fas fa-tools" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Maintenance immobilière</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8; font-size: 0.95rem;">Petits travaux, réparations et remise en état après sinistre ou chantier.</p>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="atn-card" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fas fa-industry" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Industriel & logistique</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8; font-size: 0.95rem;">Nettoyage technique d'usines, entrepôts et zones de stockage.</p>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="atn-card" data-aos="zoom-in" data-aos-delay="450">
+                    <i class="fas fa-leaf" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Espaces verts</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8; font-size: 0.95rem;">Entretien des jardins et gestion experte de vos espaces verts Dakar.</p>
                 </div>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
+    <!-- Services Associés -->
+    <section class="section-padding">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; align-items: center;">
+                <div style="flex: 1; min-width: 300px; padding-right: 40px;" data-aos="fade-right">
+                    <h2 class="section-title">Services Associés</h2>
+                    <p style="color: var(--text-dark); opacity: 0.8; margin-bottom: 20px; line-height: 1.8;">
+                        Au-delà du simple nettoyage, ATN propose une offre globale de **Facility Management** pour simplifier la vie de votre entreprise au quotidien.
+                    </p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <i class="fas fa-check-circle" aria-hidden="true" style="color: var(--gold); margin-right: 15px; font-size: 1.2rem;"></i>
+                            <strong>Préparation salles de réunion</strong>
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <i class="fas fa-check-circle" aria-hidden="true" style="color: var(--gold); margin-right: 15px; font-size: 1.2rem;"></i>
+                            <strong>Gestion et collecte des déchets</strong>
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <i class="fas fa-check-circle" aria-hidden="true" style="color: var(--gold); margin-right: 15px; font-size: 1.2rem;"></i>
+                            <strong>Formation des agents</strong>
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <i class="fas fa-check-circle" aria-hidden="true" style="color: var(--gold); margin-right: 15px; font-size: 1.2rem;"></i>
+                            <strong>Accompagnement personnalisé</strong>
+                        </li>
+                    </ul>
+                </div>
+                <div style="flex: 1; min-width: 300px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=1000&auto=format&fit=crop" alt="Agent d'entretien effectuant le nettoyage professionnel à Dakar" style="width: 100%; height: auto; display: block;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engagements -->
+    <section class="section-padding bg-gray">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;" data-aos="fade-up">Nos Engagements</h2>
+            <div class="engagements-grid">
+                <div class="engagement-item" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-user-shield" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Personnel formé</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8;">Agents rigoureusement sélectionnés, formés aux protocoles stricts d'hygiène et de sécurité.</p>
+                </div>
+                <div class="engagement-item" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-spray-can" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Produits certifiés</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8;">Utilisation de produits écologiques et de solutions désinfectantes aux normes internationales.</p>
+                </div>
+                <div class="engagement-item" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-file-invoice-dollar" aria-hidden="true"></i>
+                    <h3 style="margin-bottom: 10px;">Devis gratuit</h3>
+                    <p style="color: var(--text-dark); opacity: 0.8;">Étude personnalisée de vos locaux et proposition tarifaire transparente en moins de 48h.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="section-padding" style="background-color: var(--white);">
+        <div class="container" style="max-width: 800px;">
+            <div class="styled-form" data-aos="fade-up" style="box-shadow: 0 10px 40px rgba(13,43,107,0.1);">
+                <h2 style="color: var(--navy); margin-bottom: 20px; text-align: center;">Demander un devis de Nettoyage</h2>
+                <form id="nettoyage-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Nom complet / Entreprise *</label>
+                            <input type="text" name="nom" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Téléphone *</label>
+                            <input type="tel" name="telephone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Localisation des locaux *</label>
+                            <input type="text" name="localisation" class="form-control" placeholder="Quartier, Ville..." required>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Type de prestation *</label>
+                            <select name="typeService" class="form-control" required>
+                                <option value="" disabled selected>Sélectionner...</option>
+                                <option value="Bureaux">Bureaux & Locaux</option>
+                                <option value="Evenementiel">Évènementiel</option>
+                                <option value="Hotellerie">Hôtellerie</option>
+                                <option value="Sante">Pôle Santé / Hôpitaux</option>
+                                <option value="Restauration">Restauration</option>
+                                <option value="Maintenance">Maintenance Immobilière</option>
+                                <option value="Industrie">Industriel & Logistique</option>
+                                <option value="EspacesVerts">Espaces verts</option>
+                                <option value="Autre">Autre demande</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Surface estimée *</label>
+                            <select name="surface" class="form-control" required>
+                                <option value="" disabled selected>Sélectionner...</option>
+                                <option value="< 100m2">Moins de 100 m²</option>
+                                <option value="100-500m2">De 100 à 500 m²</option>
+                                <option value="500-1000m2">De 500 à 1000 m²</option>
+                                <option value="> 1000m2">Plus de 1000 m²</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fréquence *</label>
+                            <select name="frequence" class="form-control" required>
+                                <option value="" disabled selected>Sélectionner...</option>
+                                <option value="Ponctuel">Intervention unique (Ponctuel)</option>
+                                <option value="Hebdomadaire">Hebdomadaire</option>
+                                <option value="Mensuel">Mensuel</option>
+                                <option value="Annuel">Contrat Annuel</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Détails spécifiques</label>
+                        <textarea name="message" class="form-control" rows="4" placeholder="Précisez vos besoins particuliers..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-gold" style="width: 100%; font-size: 1.1rem; margin-top: 10px;">
+                        Envoyer ma demande de devis
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer class="main-footer">
         <div class="container">
-            <p class="text-center">&copy; 2026 Assirik Tours.</p>
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/logo.png" alt="Logo Assirik Tours" style="height: 55px; filter: brightness(0) invert(1);">
+                    </a>
+                    <p class="footer-slogan" style="color: var(--white); opacity: 0.7; font-style: italic; margin-bottom: 20px;">"Voyager, Habiter, Nettoyer"</p>
+                    <div class="social-links" style="display: flex;">
+                        <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: var(--white); margin-right: 10px;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: var(--white); margin-right: 10px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: var(--white);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 style="color: var(--white);">Liens Rapides</h3>
+                    <ul class="footer-links" style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="index.html" style="color: var(--white); opacity: 0.9;">Accueil</a></li>
+                        <li style="margin-bottom: 10px;"><a href="voyages.html" style="color: var(--white); opacity: 0.9;">Voyages</a></li>
+                        <li style="margin-bottom: 10px;"><a href="immobilier.html" style="color: var(--white); opacity: 0.9;">Immobilier</a></li>
+                        <li style="margin-bottom: 10px;"><a href="nettoiement.html" style="color: var(--white); opacity: 0.9;">Nettoiement</a></li>
+                        <li style="margin-bottom: 10px;"><a href="a-propos.html" style="color: var(--white); opacity: 0.9;">À Propos</a></li>
+                        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: var(--white); opacity: 0.9;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 style="color: var(--white);">Contact</h3>
+                    <ul class="footer-contact" style="list-style: none; padding: 0;">
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 15px; color: var(--white); opacity: 0.9;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 15px; margin-top: 5px;"></i>
+                            Rue 22 prolongée Fass Delorme, Dakar
+                        </li>
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 15px; color: var(--white); opacity: 0.9;">
+                            <i class="fas fa-phone" style="color: var(--gold); margin-right: 15px; margin-top: 5px;"></i>
+                            <div>
+                                <a href="tel:+221338210181" style="color: inherit;">00 221 33 821 01 81</a> <br> 
+                                <a href="tel:+221775495314" style="color: inherit;">77 549 53 14</a>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 15px; color: var(--white); opacity: 0.9;">
+                            <i class="fas fa-envelope" style="color: var(--gold); margin-right: 15px; margin-top: 5px;"></i>
+                            <a href="mailto:assiriktours@gmail.com" style="color: inherit;">assiriktours@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom" style="text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); color: var(--white); opacity: 0.6;">
+                <p>&copy; 2024 Assirik Tours. Ninéa 007633250</p>
+            </div>
         </div>
     </footer>
 
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script type="module" src="js/firebase-config.js"></script>
     <script type="module" src="js/firestore.js"></script>
     <script type="module" src="js/forms.js"></script>
     <script type="module" src="js/main.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 </body>
 </html>

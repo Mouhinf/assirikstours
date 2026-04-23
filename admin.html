@@ -3,80 +3,549 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administration | Assirik Tours</title>
+    <title>Espace Administrateur | Assirik Tours</title>
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/components.css">
+    
     <style>
-        .admin-header {
+        body {
+            background-color: var(--bg-light);
+            font-family: var(--font-body);
+        }
+
+        /* --- LOGIN SCREEN --- */
+        #login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .login-card img {
+            height: 70px;
+            margin-bottom: 20px;
+            /* Si logo clair sur fond blanc, on peut l'inverser ou non selon le logo exact */
+        }
+
+        .login-card h2 {
+            color: var(--navy);
+            margin-bottom: 30px;
+            font-family: var(--font-heading);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: var(--font-body);
+        }
+
+        .btn-login {
             background-color: var(--navy);
             color: var(--white);
-            padding: 15px 20px;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-login:hover {
+            background-color: var(--blue);
+        }
+
+        /* --- DASHBOARD --- */
+        #dashboard {
+            display: none;
+        }
+
+        .admin-header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 15px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
-        .admin-section {
+
+        .admin-header .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-header img {
+            height: 40px;
+            filter: brightness(0) invert(1);
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-logout:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .dashboard-content {
+            padding: 40px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
             background: var(--white);
-            padding: 20px;
-            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        .table-container {
+            background: var(--white);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
+            overflow-x: auto;
         }
-        table { border-collapse: collapse; width: 100%; }
-        th { background: var(--gray-light); text-align: left; }
-        th, td { border: 1px solid #ddd; padding: 12px; }
-        tr:nth-child(even) { background-color: #f9f9f9; }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-</head>
-<body class="bg-gray">
 
-    <!-- Section de connexion -->
-    <div id="login-section" class="container" style="display: none; padding-top: 100px; padding-bottom: 100px;">
-        <div style="max-width: 400px; margin: 0 auto; background: var(--white); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow);">
-            <div style="text-align: center; margin-bottom: 20px;">
-                <img src="assets/logo.png" alt="Logo" style="height: 50px; margin-bottom: 15px;">
-                <h2 style="color: var(--navy);">Espace Admin</h2>
-            </div>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background: rgba(245, 166, 35, 0.2);
+            color: #d35400;
+        }
+
+        .badge-done {
+            background: rgba(39, 174, 96, 0.2);
+            color: #27ae60;
+        }
+
+        .btn-action {
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn-action:hover {
+            background: var(--navy);
+        }
+        .btn-action:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Toast */
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+            font-weight: 600;
+        }
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+        .toast-success {
+            background: #27ae60;
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: var(--navy);
+        }
+    </style>
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Assirik Tours">
+    <meta property="og:image" content="https://assirik-tours.web.app/assets/og-image.jpg">
+    <meta property="og:locale" content="fr_SN">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast-notification"></div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen">
+        <div class="login-card">
+            <img src="assets/logo.png" alt="Logo Assirik Tours">
+            <h2>Espace Administrateur</h2>
             <form id="login-form">
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px;">Email</label>
-                    <input type="email" id="admin-email" class="form-control" required>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" class="form-control" required>
                 </div>
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px;">Mot de passe</label>
-                    <input type="password" id="admin-password" class="form-control" required>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="login-password" class="form-control" required>
                 </div>
-                <button type="submit" class="btn btn-gold" style="width: 100%; border: none; padding: 12px; border-radius: var(--radius); cursor: pointer; font-weight: bold;">Se connecter</button>
-                <p id="login-error" style="color: red; margin-top: 15px; display: none; text-align: center; font-size: 0.9rem;"></p>
+                <button type="submit" class="btn-login" id="btn-login-submit">Se connecter</button>
             </form>
         </div>
     </div>
 
-    <!-- Interface d'administration (protégée via JS) -->
-    <div id="admin-app" style="display: none;">
+    <!-- DASHBOARD -->
+    <div id="dashboard">
         <header class="admin-header">
-            <h2>Assirik Tours - Dashboard</h2>
-            <div>
-                <span id="admin-user-email" style="margin-right: 15px;"></span>
-                <button id="logout-btn" class="btn btn-gold btn-sm">Déconnexion</button>
+            <div class="logo-area">
+                <img src="assets/logo.png" alt="Logo Assirik Tours">
+                <h3 style="margin:0; font-weight: 600;">Dashboard Admin</h3>
             </div>
+            <button id="btn-logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
         </header>
 
-        <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-            <div id="dashboard-content">
-                <!-- Les données seront injectées ici par admin.js -->
-                <p>Chargement des données...</p>
+        <div class="dashboard-content">
+            <div class="tabs">
+                <button class="tab-btn active" data-filter="tous">Tous</button>
+                <button class="tab-btn" data-filter="Voyages">Voyages</button>
+                <button class="tab-btn" data-filter="Immobilier">Immobilier</button>
+                <button class="tab-btn" data-filter="Nettoiement">Nettoiement</button>
+                <button class="tab-btn" data-filter="Contacts">Contacts</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Département</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Téléphone</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Lignes générées en JS -->
+                    </tbody>
+                </table>
+                <div id="loader" class="loader"><i class="fas fa-spinner fa-spin"></i> Chargement des données...</div>
+                <div id="empty-state" style="display:none; text-align:center; padding: 40px; color: var(--text-dark);">Aucune demande trouvée.</div>
             </div>
         </div>
     </div>
 
-    <script type="module" src="js/firebase-config.js?v=2"></script>
-    <script type="module" src="js/auth.js?v=2"></script>
-    <script type="module" src="js/firestore.js?v=2"></script>
-    <script type="module" src="js/admin.js?v=2"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- 
+    RÈGLES FIREBASE SECURITY À CONFIGURER DANS FIRESTORE :
+
+    rules_version = '2';
+    service cloud.firestore {
+      match /databases/{database}/documents {
+        match /demandes_voyages/{doc} {
+          allow create: if true;
+          allow read, update, delete: if request.auth != null;
+        }
+        match /demandes_immobilier/{doc} {
+          allow create: if true;
+          allow read, update, delete: if request.auth != null;
+        }
+        match /demandes_nettoiement/{doc} {
+          allow create: if true;
+          allow read, update, delete: if request.auth != null;
+        }
+        match /contacts/{doc} {
+          allow create: if true;
+          allow read, update, delete: if request.auth != null;
+        }
+      }
+    }
+    -->
+
+    <script type="module">
+        import { app, db } from './js/firebase-config.js';
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+        import { collection, getDocs, updateDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+        const auth = getAuth(app);
+        
+        const loginScreen = document.getElementById('login-screen');
+        const dashboard = document.getElementById('dashboard');
+        const loginForm = document.getElementById('login-form');
+        const btnLogout = document.getElementById('btn-logout');
+        const toast = document.getElementById('toast');
+        const tableBody = document.getElementById('table-body');
+        const loader = document.getElementById('loader');
+        const emptyState = document.getElementById('empty-state');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+
+        let allRequests = [];
+        let currentFilter = 'tous';
+
+        // Gérer le toast
+        function showToast(msg, isSuccess = false) {
+            toast.textContent = msg;
+            toast.className = 'toast-notification show';
+            if (isSuccess) toast.classList.add('toast-success');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Surveiller l'état de l'authentification
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loginScreen.style.display = 'none';
+                dashboard.style.display = 'block';
+                loadData();
+            } else {
+                loginScreen.style.display = 'flex';
+                dashboard.style.display = 'none';
+                allRequests = [];
+                tableBody.innerHTML = '';
+            }
+        });
+
+        // Connexion
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const btn = document.getElementById('btn-login-submit');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then(() => {
+                    // Auth state observer will handle UI switch
+                    btn.innerHTML = 'Se connecter';
+                    btn.disabled = false;
+                })
+                .catch((error) => {
+                    showToast("Identifiants incorrects");
+                    btn.innerHTML = 'Se connecter';
+                    btn.disabled = false;
+                });
+        });
+
+        // Déconnexion
+        btnLogout.addEventListener('click', () => {
+            signOut(auth);
+        });
+
+        // Charger les données
+        async function loadData() {
+            loader.style.display = 'block';
+            tableBody.innerHTML = '';
+            emptyState.style.display = 'none';
+            allRequests = [];
+
+            try {
+                const collections = [
+                    { name: 'demandes_voyages', label: 'Voyages' },
+                    { name: 'demandes_immobilier', label: 'Immobilier' },
+                    { name: 'demandes_nettoiement', label: 'Nettoiement' },
+                    { name: 'contacts', label: 'Contacts' }
+                ];
+
+                for (const col of collections) {
+                    const q = query(collection(db, col.name));
+                    const snapshot = await getDocs(q);
+                    snapshot.forEach(doc => {
+                        const data = doc.data();
+                        allRequests.push({
+                            id: doc.id,
+                            collectionName: col.name,
+                            departement: col.label,
+                            date: data.dateCreation ? data.dateCreation.toDate() : new Date(0), // timestamp to Date
+                            nom: data.nom || data.prenomNom || 'N/A',
+                            email: data.email || 'N/A',
+                            telephone: data.telephone || 'N/A',
+                            statut: data.statut || 'nouveau'
+                        });
+                    });
+                }
+
+                // Tri par date décroissante
+                allRequests.sort((a, b) => b.date - a.date);
+                renderTable();
+
+            } catch (error) {
+                console.error("Erreur de chargement des données :", error);
+                showToast("Erreur lors du chargement des données");
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        // Rendre le tableau
+        function renderTable() {
+            tableBody.innerHTML = '';
+            
+            const filteredRequests = currentFilter === 'tous' 
+                ? allRequests 
+                : allRequests.filter(req => req.departement === currentFilter);
+
+            if (filteredRequests.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            } else {
+                emptyState.style.display = 'none';
+            }
+
+            filteredRequests.forEach(req => {
+                const dateStr = req.date.getTime() === 0 ? 'Date inconnue' : req.date.toLocaleDateString('fr-FR', {
+                    day: '2-digit', month: '2-digit', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                });
+
+                const isDone = req.statut === 'traite';
+                const badgeClass = isDone ? 'badge-done' : 'badge-new';
+                const badgeText = isDone ? 'Traité' : 'Nouveau';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${dateStr}</td>
+                    <td><strong>${req.departement}</strong></td>
+                    <td>${req.nom}</td>
+                    <td><a href="mailto:${req.email}">${req.email}</a></td>
+                    <td><a href="tel:${req.telephone}">${req.telephone}</a></td>
+                    <td><span class="badge ${badgeClass}" id="badge-${req.id}">${badgeText}</span></td>
+                    <td>
+                        <button class="btn-action" 
+                                onclick="window.markAsDone('${req.collectionName}', '${req.id}')"
+                                id="btn-${req.id}"
+                                ${isDone ? 'disabled' : ''}>
+                            <i class="fas fa-check"></i> Marquer traité
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // Fonction globale pour le bouton "Marquer traité"
+        window.markAsDone = async (collectionName, docId) => {
+            const btn = document.getElementById(`btn-${docId}`);
+            const badge = document.getElementById(`badge-${docId}`);
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            try {
+                const docRef = doc(db, collectionName, docId);
+                await updateDoc(docRef, {
+                    statut: 'traite'
+                });
+                
+                // Update local array
+                const req = allRequests.find(r => r.id === docId);
+                if (req) req.statut = 'traite';
+                
+                // Update UI visually
+                btn.innerHTML = '<i class="fas fa-check"></i> Marquer traité';
+                badge.className = 'badge badge-done';
+                badge.textContent = 'Traité';
+                showToast("Demande marquée comme traitée", true);
+
+            } catch (error) {
+                console.error("Erreur de mise à jour:", error);
+                showToast("Erreur lors de la mise à jour");
+                btn.innerHTML = '<i class="fas fa-check"></i> Marquer traité';
+                btn.disabled = false;
+            }
+        };
+
+        // Gérer les onglets de filtre
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active from all
+                tabBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked
+                btn.classList.add('active');
+                
+                currentFilter = btn.dataset.filter;
+                renderTable();
+            });
+        });
+
+    </script>
 </body>
 </html>

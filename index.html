@@ -199,6 +199,42 @@
             transform: translateY(-3px);
         }
     </style>
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Assirik Tours">
+    <meta property="og:image" content="https://assirik-tours.web.app/assets/og-image.jpg">
+    <meta property="og:locale" content="fr_SN">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Assirik Tours",
+      "description": "Agence sénégalaise spécialisée voyages, immobilier et nettoiement",
+      "url": "https://assirik-tours.web.app",
+      "telephone": ["+221338210181", "+221775495314"],
+      "email": "assiriktours@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rue 22 prolongée Fass Delorme",
+        "addressLocality": "Dakar",
+        "addressCountry": "SN"
+      },
+      "openingHours": "Mo-Sa 08:00-18:00",
+      "sameAs": []
+    }
+    </script>
 </head>
 <body>
 

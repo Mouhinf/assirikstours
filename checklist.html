@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist Pré-Déploiement | Assirik Tours</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; color: #1a1a2e; padding: 40px; max-width: 800px; margin: 0 auto; }
+        h1 { color: #0d2b6b; text-align: center; }
+        .card { background: white; border-radius: 8px; padding: 20px 30px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .card h2 { color: #1a75bc; border-bottom: 2px solid #f5a623; padding-bottom: 10px; margin-top: 0; }
+        label { display: flex; align-items: flex-start; margin-bottom: 15px; cursor: pointer; font-size: 1.1rem; }
+        input[type="checkbox"] { margin-right: 15px; width: 20px; height: 20px; margin-top: 2px; cursor: pointer; }
+        .completed { text-decoration: line-through; color: #7f8c8d; }
+        .progress-container { background: #e0e0e0; border-radius: 10px; height: 20px; margin-bottom: 30px; overflow: hidden; }
+        .progress-bar { background: #27ae60; height: 100%; width: 0%; transition: width 0.3s ease; }
+    </style>
+</head>
+<body>
+
+    <h1>✅ Checklist Finale - Assirik Tours</h1>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="card">
+        <h2>1. Performance & Technique</h2>
+        <label><input type="checkbox"> Toutes les images ont des dimensions (width/height) pour éviter le Cumulative Layout Shift.</label>
+        <label><input type="checkbox"> Google Fonts chargées avec &display=swap.</label>
+        <label><input type="checkbox"> AOS.js chargé à la fin du &lt;body&gt;.</label>
+        <label><input type="checkbox"> Modules Firebase en type="module".</label>
+        <label><input type="checkbox"> Aucun console.log inutile en production (ex: dans firestore.js).</label>
+    </div>
+
+    <div class="card">
+        <h2>2. Accessibilité (a11y)</h2>
+        <label><input type="checkbox"> Attributs alt présents sur toutes les balises &lt;img&gt;.</label>
+        <label><input type="checkbox"> Bouton menu hamburger et icônes possèdent un aria-label.</label>
+        <label><input type="checkbox"> Icônes FontAwesome décoratives ont aria-hidden="true".</label>
+        <label><input type="checkbox"> Contraste texte/fond validé (Ratio minimum 4.5:1).</label>
+        <label><input type="checkbox"> État de focus visible (outline) conservé sur les boutons et liens.</label>
+    </div>
+
+    <div class="card">
+        <h2>3. Cohérence & Navigation</h2>
+        <label><input type="checkbox"> Header et navigation identiques sur toutes les pages publiques.</label>
+        <label><input type="checkbox"> Footer identique et liens de bas de page valides.</label>
+        <label><input type="checkbox"> Lien actif mis en surbrillance (classe .active).</label>
+        <label><input type="checkbox"> Tous les liens internes testés et fonctionnels.</label>
+        <label><input type="checkbox"> Formulaires reliés correctement à la base Firestore.</label>
+    </div>
+
+    <div class="card">
+        <h2>4. Déploiement Firebase</h2>
+        <label><input type="checkbox"> Exécuter : firebase login</label>
+        <label><input type="checkbox"> Exécuter : firebase init hosting</label>
+        <label><input type="checkbox"> Exécuter : firebase deploy --only hosting</label>
+    </div>
+
+    <div class="card">
+        <h2>5. Post-Déploiement & SEO</h2>
+        <label><input type="checkbox"> L'URL de production se charge correctement et rapidement.</label>
+        <label><input type="checkbox"> Soumettre sitemap.xml dans Google Search Console.</label>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const progressBar = document.getElementById('progressBar');
+
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const percent = (checked / total) * 100;
+            progressBar.style.width = percent + '%';
+            
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    cb.parentElement.classList.add('completed');
+                } else {
+                    cb.parentElement.classList.remove('completed');
+                }
+            });
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+    </script>
+</body>
+</html>

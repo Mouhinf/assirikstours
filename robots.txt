@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-
 Disallow: /admin.html
-Disallow: /js/admin.js
-
-Sitemap: https://assirik-tours.com/sitemap.xml
+Sitemap: https://assirik-tours.web.app/sitemap.xml
