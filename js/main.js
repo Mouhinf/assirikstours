@@ -18,10 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.main-header');
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
-      header.style.boxShadow = '0 4px 20px rgba(13,43,107,0.12)';
-      header.style.padding = '0';
+      header.classList.add('scrolled');
     } else {
-      header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+      header.classList.remove('scrolled');
     }
   });
 
